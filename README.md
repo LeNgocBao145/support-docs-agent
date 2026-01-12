@@ -80,8 +80,7 @@ Logs are stored in the `logs/` directory:
 ### Production (DigitalOcean App Platform)
 Logs are uploaded to DigitalOcean Spaces with 7-day expiring URLs:
 
-**Latest Job Logs (Updated: 2026-01-01 10:31:00)**
-- **Last Run Log**: [View Log](https://sgp1.digitaloceanspaces.com/optisigns-support-agent-logs/last_run.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801UXACG4AU68J47MG%2F20260101%2Fsgp1%2Fs3%2Faws4_request&X-Amz-Date=20260101T033059Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=da879805e63d31c176b7178bd9f579b4d62675b3afaf075278d42b9f0ca389a0)
+- **Last Run Log**: [View Log](https://sgp1.digitaloceanspaces.com/optisigns-support-agent-logs/last_run.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801UXACG4AU68J47MG%2F20260111%2Fsgp1%2Fs3%2Faws4_request&X-Amz-Date=20260111T070222Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a8bcad31862071286573afedfc3b6618ef716b3d7a0782468d427ca7f3772fcb)
 - **Daily Log**: [View Log](https://sgp1.digitaloceanspaces.com/optisigns-support-agent-logs/daily.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801UXACG4AU68J47MG%2F20260106%2Fsgp1%2Fs3%2Faws4_request&X-Amz-Date=20260106T070233Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a5d4e5205c62372a33011a21eb4c306442e145a090fd920ee5c73e6fafef657a)
 
 View real-time logs during deployment:
