@@ -14,10 +14,17 @@ node_modules/
 .idea
 .vscode
 *.log
+logs/
+*.json
+clear_vector_store.py
 docker-compose.yml
 .dockerignore
 Dockerfile
 README.md
+ENV_SETUP.md
+.env.example
+app.yaml
+*.png
 LICENSE
 .editorconfig
 .github/

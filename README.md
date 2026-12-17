@@ -4,6 +4,19 @@ Automated scraper and vector store manager for OptiSigns support documentation.
 
 ## Setup
 
+Create and activate a virtual environment:
+```bash
+python -m venv .venv
+```
+- **Linux/macOS:**
+  ```bash
+  source .venv/bin/activate
+  ```
+- **Windows (PowerShell):**
+  ```powershell
+  .venv\Scripts\activate
+  ```
+
 Install dependencies:
 ```bash
 pip install -r requirements.txt
@@ -34,6 +47,18 @@ Or run individual components:
 ```bash
 python scrape_articles.py              # Only scrape articles
 python upload_to_vector_store.py       # Only upload to vector store
+```
+
+### Using Docker
+
+Build the Docker image:
+```bash
+docker build -t support-docs-agent .
+```
+
+Run the container locally with your `.env` file:
+```bash
+docker run --rm --env-file .env support-docs-agent
 ```
 
 
@@ -70,7 +95,7 @@ This ensures correctness and transparency while respecting API constraints.
 
 ## Daily Job Logs
 
-Job execution logs are automatically uploaded to DigitalOcean Spaces and accessible via signed URLs:
+Job execution logs are automatically uploaded to object storage and accessible via signed URLs:
 
 ### Local Development
 Logs are stored in the `logs/` directory:
@@ -78,10 +103,10 @@ Logs are stored in the `logs/` directory:
 - `last_run.log` - Last run job-specific execution log
 
 ### Production (DigitalOcean App Platform)
-Logs are uploaded to DigitalOcean Spaces with 7-day expiring URLs:
+Logs are uploaded to object storage with 7-day expiring URLs:
 
-- **Last Run Log**: [View Log](https://sgp1.digitaloceanspaces.com/optisigns-support-agent-logs/last_run.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801UXACG4AU68J47MG%2F20260111%2Fsgp1%2Fs3%2Faws4_request&X-Amz-Date=20260111T070222Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a8bcad31862071286573afedfc3b6618ef716b3d7a0782468d427ca7f3772fcb)
-- **Daily Log**: [View Log](https://sgp1.digitaloceanspaces.com/optisigns-support-agent-logs/daily.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=DO801UXACG4AU68J47MG%2F20260106%2Fsgp1%2Fs3%2Faws4_request&X-Amz-Date=20260106T070233Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=a5d4e5205c62372a33011a21eb4c306442e145a090fd920ee5c73e6fafef657a)
+- **Last Run Log**: [View Log](https://db1652b1ea35b6b5893d4aecd0f0d86e.r2.cloudflarestorage.com/support-docs-logs/last_run.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ebec87b2eb4c871bed6bf0f3f652f73c%2F20261217%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261217T083319Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=73e80f3ca2abb1605fdfca44b1fc5d5056998c5f35821f4b7f38ab2a6f8855c5)
+- **Daily Log**: [View Log](https://db1652b1ea35b6b5893d4aecd0f0d86e.r2.cloudflarestorage.com/support-docs-logs/daily.log?X-Amz-Algorithm=AWS4-HMAC-SHA256&X-Amz-Credential=ebec87b2eb4c871bed6bf0f3f652f73c%2F20261217%2Fauto%2Fs3%2Faws4_request&X-Amz-Date=20261217T083319Z&X-Amz-Expires=604800&X-Amz-SignedHeaders=host&X-Amz-Signature=e85339bba395afbda2ced5994c96f6e489f077a7a2aa2afde28c820140fb4ee0)
 
 View real-time logs during deployment:
 ```bash

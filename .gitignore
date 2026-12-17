@@ -54,3 +54,4 @@ vector_store_mapping.json
 temp/
 tmp/
 *.tmp
+clear_vector_store.py

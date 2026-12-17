@@ -21,21 +21,44 @@ jobs:
   - key: ZENDESK_SUPPORT_BASE_URL
     scope: RUN_TIME
     value: ${ZENDESK_SUPPORT_BASE_URL}
+  - key: VECTOR_STORE_ID
+    scope: RUN_TIME
+    value: ${VECTOR_STORE_ID}
   - key: ASSISTANT_ID
     scope: RUN_TIME
     value: ${ASSISTANT_ID}
-  - key: DO_SPACES_KEY
+  # Cloudflare R2 (primary object storage)
+  - key: R2_ACCOUNT_ID
     scope: RUN_TIME
-    value: ${DO_SPACES_KEY}
-  - key: DO_SPACES_SECRET
+    value: ${R2_ACCOUNT_ID}
+  - key: R2_ACCESS_KEY_ID
     scope: RUN_TIME
-    value: ${DO_SPACES_SECRET}
-  - key: DO_SPACES_BUCKET
+    value: ${R2_ACCESS_KEY_ID}
+  - key: R2_SECRET_ACCESS_KEY
     scope: RUN_TIME
-    value: ${DO_SPACES_BUCKET}
-  - key: DO_SPACES_REGION
+    value: ${R2_SECRET_ACCESS_KEY}
+  - key: R2_BUCKET
     scope: RUN_TIME
-    value: ${DO_SPACES_REGION}
-  - key: ENVIRONMENT
+    value: ${R2_BUCKET}
+  - key: R2_ENDPOINT_URL
     scope: RUN_TIME
-    value: production
+    value: ${R2_ENDPOINT_URL}
+  - key: R2_REGION
+    scope: RUN_TIME
+    value: ${R2_REGION}
+  # DigitalOcean Spaces (optional fallback)
+  # - key: DO_SPACES_KEY
+  #   scope: RUN_TIME
+  #   value: ${DO_SPACES_KEY}
+  # - key: DO_SPACES_SECRET
+  #   scope: RUN_TIME
+  #   value: ${DO_SPACES_SECRET}
+  # - key: DO_SPACES_BUCKET
+  #   scope: RUN_TIME
+  #   value: ${DO_SPACES_BUCKET}
+  # - key: DO_SPACES_REGION
+  #   scope: RUN_TIME
+  #   value: ${DO_SPACES_REGION}
+  # - key: ENVIRONMENT
+  #   scope: RUN_TIME
+  #   value: production

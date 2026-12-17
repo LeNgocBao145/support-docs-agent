@@ -20,7 +20,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 ENVIRONMENT = os.getenv("ENVIRONMENT", "development")
 
 ARTICLES_DIR = Path("articles")
-LOGS_DIR = Path("logs")
+LOGS_DIR = Path(os.getenv("JOB_LOG_DIR", "logs"))
 UPLOAD_HISTORY_FILE = Path(os.getenv("UPLOAD_HISTORY_FILE", "upload_history.json"))
 VECTOR_STORE_MAPPING_FILE = Path(
     os.getenv("VECTOR_STORE_MAPPING_FILE", "vector_store_mapping.json")
@@ -31,7 +31,7 @@ VECTOR_STORE_ID_ENV = os.getenv("VECTOR_STORE_ID", "").strip()
 # =====================================================
 # Setup logging
 # =====================================================
-LOGS_DIR.mkdir(exist_ok=True)
+LOGS_DIR.mkdir(parents=True, exist_ok=True)
 
 # Logger will be injected from main.py
 logger = None
@@ -190,13 +190,12 @@ def main():
             logger.info(f"SKIP  {file_name} (unchanged)")
             continue
 
-        if previous_hash:
+        is_update = bool(previous_hash)
+        if is_update:
             logger.info(f"UPDATE {file_name}")
             delete_old_file_from_vector_store(client, vector_store_id, vector_store_mapping, file_name)
-            updated += 1
         else:
             logger.info(f"NEW    {file_name}")
-            uploaded += 1
 
         try:
             # upload + embed + index (blocking)
@@ -205,21 +204,38 @@ def main():
                 files=[file_path],
             )
 
+            # Fallback polling if OpenAI returns while still in_progress
+            if batch.status == "in_progress":
+                import time
+                for _ in range(30):
+                    time.sleep(2)
+                    batch = client.vector_stores.file_batches.retrieve(
+                        vector_store_id=vector_store_id,
+                        batch_id=batch.id,
+                    )
+                    if batch.status != "in_progress":
+                        break
+
             if batch.status != "completed":
                 raise RuntimeError(f"Upload batch failed: {batch.status}")
 
-            # Query vector store files to get the file_id
-            vs_files = client.vector_stores.files.list(vector_store_id)
+            # Get file_id directly from the completed batch
+            batch_files = client.vector_stores.file_batches.list_files(
+                vector_store_id=vector_store_id,
+                batch_id=batch.id,
+            )
             file_id = None
-            
-            # Find the most recently added file (should be our upload)
-            if vs_files.data:
-                # Get the first file (most recent in the vector store)
-                file_id = vs_files.data[0].id
+            if batch_files.data:
+                file_id = batch_files.data[0].id
                 logger.info(f"Uploaded and indexed: {file_name} (file_id: {file_id})")
             else:
                 logger.warning(f"Could not find file_id for {file_name}, continuing...")
                 file_id = f"unknown_{file_path.stem}"
+
+            if is_update:
+                updated += 1
+            else:
+                uploaded += 1
 
             upload_history[file_name] = current_hash
             vector_store_mapping[file_name] = {
